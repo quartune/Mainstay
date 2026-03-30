@@ -354,9 +354,10 @@ impl Lifecycle {
     /// - [`ContractError::UnauthorizedAdmin`] if caller is not the admin
     /// - [`ContractError::InvalidConfig`] if score_increment is 0
     pub fn update_score_increment(env: Env, admin: Address, score_increment: u32) {
+
         ensure_not_paused(&env);
         admin.require_auth();
-
+        assert!(score_increment > 0, "score_increment must be greater than 0");
         if score_increment == 0 {
             panic_with_error!(&env, ContractError::InvalidConfig);
         }
